@@ -571,7 +571,7 @@ async function loadMyMedia(){
  const {data,error}=await client.from("portfolios")
   .select("*").eq("creator_id",currentUser.id).order("created_at",{ascending:false});
  if(error)throw error;
- renderMedia(data||$("myMedia"),"myMedia");
+ renderMedia(data||[],"myMedia");
  $("emptyMedia").classList.toggle("hidden",!!(data&&data.length));
 }
 function renderMedia(items,targetId){
