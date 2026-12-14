@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090615">
+<title>WEBNOVA UGC | Creator Platform</title>
+<meta name="description" content="WEBNOVA UGC - Create your portfolio, showcase your content and grow as a UGC creator.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090615;
+  --card:#151025;
+  --purple:#a970ff;
+  --cyan:#51e8f2;
+  --text:#ffffff;
+  --muted:#aaa2bd;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+button {cursor:pointer;font-family:inherit}
+.container {width:min(1150px,92%);margin:auto}
+
+/* NAV */
+nav {
+  position:sticky;top:0;z-index:10;
+  background:rgba(9,6,21,.94);
+  border-bottom:1px solid #29203e;
+  backdrop-filter:blur(15px);
+}
+.nav-inner {
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px;
+}
+.logo {
+  font-size:25px;font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--cyan)}
+.nav-links {display:flex;gap:28px;color:#c8c0d9;font-size:14px}
+.nav-links a:hover {color:var(--cyan)}
+.nav-actions {display:flex;gap:10px;align-items:center}
+.btn {
+  padding:12px 20px;border-radius:10px;
+  border:1px solid #44345f;
+  background:transparent;color:white;font-weight:700;
+}
+.btn-primary {
+  background:linear-gradient(100deg,#9b5cff,#5e42e8);
+  border:0;box-shadow:0 5px 25px #8754ff30;
+}
+.btn:hover {transform:translateY(-2px)}
+
+/* HERO */
+.hero {
+  padding:100px 0 85px;text-align:center;
+  background:radial-gradient(ellipse at 50% 5%,#5824a550,transparent 60%);
+}
+.eyebrow {
+  display:inline-block;border:1px solid #6644a4;
+  color:var(--cyan);padding:9px 17px;
+  border-radius:50px;font-size:12px;
+  letter-spacing:2px;font-weight:800;
+}
+.hero h1 {
+  font-size:clamp(42px,7vw,78px);
+  line-height:1.08;letter-spacing:-4px;
+  max-width:900px;margin:27px auto 20px;
+}
+.gradient {
+  background:linear-gradient(90deg,#b57bff,#51e8f2);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero p {
+  color:var(--muted);font-size:17px;
+  line-height:1.8;max-width:650px;margin:0 auto 30px;
+}
+.hero-buttons {display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.hero-note {color:#887e9f;font-size:12px;margin-top:20px}
+
+/* STATS */
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;padding:20px 0 80px;
+}
+.stat {
+  background:var(--card);border:1px solid #302342;
+  padding:25px;text-align:center;border-radius:16px;
+}
+.stat h2 {font-size:30px;color:var(--cyan)}
+.stat p {color:var(--muted);font-size:13px;margin-top:8px}
+
+/* SECTIONS */
+section.content {padding:75px 0}
+.section-heading {text-align:center;margin-bottom:40px}
+.section-heading h2 {font-size:clamp(30px,5vw,45px);margin-bottom:12px}
+.section-heading p {color:var(--muted);line-height:1.7}
+.features {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.feature {
+  background:var(--card);border:1px solid #302342;
+  border-radius:18px;padding:28px;
+  transition:.3s;
+}
+.feature:hover {border-color:var(--purple);transform:translateY(-5px)}
+.feature .emoji {font-size:30px;margin-bottom:20px}
+.feature h3 {font-size:19px;margin-bottom:12px}
+.feature p {color:var(--muted);font-size:14px;line-height:1.8}
+
+/* PORTFOLIO */
+.portfolio {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.portfolio-card {
+  min-height:260px;border-radius:18px;overflow:hidden;
+  position:relative;display:flex;align-items:end;
+  padding:20px;
+  background:linear-gradient(145deg,#5925a8,#211438);
+  border:1px solid #45305f;
+}
+.portfolio-card:nth-child(2) {
+  background:linear-gradient(145deg,#146c7c,#192344);
+}
+.portfolio-card:nth-child(3) {
+  background:linear-gradient(145deg,#8a3878,#261b47);
+}
+.portfolio-card h3 {font-size:20px}
+.portfolio-card p {color:#e1d8f2;font-size:12px;margin-top:7px}
+
+/* CTA */
+.cta {
+  margin:50px auto 90px;padding:65px 25px;
+  text-align:center;border-radius:25px;
+  background:linear-gradient(120deg,#51219b,#1d5873);
+  border:1px solid #8662b9;
+}
+.cta h2 {font-size:clamp(30px,5vw,45px);margin-bottom:15px}
+.cta p {color:#e0d8ed;margin-bottom:25px}
+
+/* FOOTER */
+footer {
+  border-top:1px solid #29203e;
+  padding:35px 0;color:var(--muted);
+  font-size:13px;text-align:center;
+}
+footer strong {color:white}
+
+/* MODAL */
+.modal {
+  position:fixed;inset:0;background:#000b;
+  z-index:30;display:none;align-items:center;
+  justify-content:center;padding:18px;
+}
+.modal.active {display:flex}
+.modal-box {
+  width:100%;max-width:430px;
+  padding:30px;background:#171027;
+  border:1px solid #68449b;border-radius:20px;
+  position:relative;
+}
+.modal-box h2 {margin-bottom:8px}
+.modal-box p {color:var(--muted);font-size:13px;margin-bottom:22px}
+.modal-box input {
+  display:block;width:100%;padding:14px;
+  background:#0d0918;border:1px solid #403052;
+  border-radius:9px;color:white;margin-bottom:12px;
+  outline:none;
+}
+.modal-box input:focus {border-color:var(--cyan)}
+.modal-box button.submit {width:100%;margin-top:8px}
+.close {
+  position:absolute;right:17px;top:13px;
+  font-size:25px;color:#aaa;background:none;border:0;
+}
+#message {margin-top:15px;color:var(--cyan);font-size:13px}
+@media(max-width:750px) {
+  .nav-links {display:none}
+  .features,.portfolio {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr}
+  .hero {padding:75px 0 55px}
+  .hero h1 {letter-spacing:-2px}
+  .nav-inner {min-height:68px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#" class="logo">WEB<span>NOVA</span></a>
+  <div class="nav-links">
+   <a href="#home">Home</a>
+   <a href="#features">Features</a>
+   <a href="#portfolio">Portfolio</a>
+   <a href="#about">About</a>
+  </div>
+  <div class="nav-actions">
+   <button class="btn" onclick="openModal('login')">Login</button>
+   <button class="btn btn-primary" onclick="openModal('signup')">Join Free</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="container">
+  <span class="eyebrow">THE CREATOR COMMUNITY</span>
+  <h1>Your Creativity.<br><span class="gradient">Your Portfolio.</span><br>Your Future.</h1>
+  <p>
+   Build your UGC creator identity, showcase your best content
+   and create a professional digital portfolio with WEBNOVA.
+  </p>
+  <div class="hero-buttons">
+   <button class="btn btn-primary" onclick="openModal('signup')">Create Free Account →</button>
+   <a href="#features" class="btn">Explore Platform</a>
+  </div>
+  <div class="hero-note">✦ Free registration · Creator-focused platform</div>
+ </div>
+</header>
+
+<div class="container">
+ <div class="stats">
+  <div class="stat"><h2>FREE</h2><p>Creator Registration</p></div>
+  <div class="stat"><h2>24/7</h2><p>Online Portfolio Access</p></div>
+  <div class="stat"><h2>1 LINK</h2><p>Share Your Work</p></div>
+ </div>
+</div>
+
+<section class="content" id="features">
+ <div class="container">
+  <div class="section-heading">
+   <h2>Everything Creators Need</h2>
+   <p>Your creator journey starts with a professional portfolio.</p>
+  </div>
+  <div class="features">
+   <div class="feature">
+    <div class="emoji">🎬</div>
+    <h3>Video Portfolio</h3>
+    <p>Showcase your UGC videos, product reviews and creative advertisements.</p>
+   </div>
+   <div class="feature">
+    <div class="emoji">👤</div>
+    <h3>Creator Profile</h3>
+    <p>Build your identity with your name, bio, social links and creator details.</p>
+   </div>
+   <div class="feature">
+    <div class="emoji">🔗</div>
+    <h3>Shareable Portfolio</h3>
+    <p>Share your professional creator portfolio link with brands and businesses.</p>
+   </div>
+   <div class="feature">
+    <div class="emoji">📸</div>
+    <h3>Photo Showcase</h3>
+    <p>Display your product photography and creative content.</p>
+   </div>
+   <div class="feature">
+    <div class="emoji">📊</div>
+    <h3>Creator Dashboard</h3>
+    <p>Manage your profile and portfolio from one place.</p>
+   </div>
+   <div class="feature">
+    <div class="emoji">🌍</div>
+    <h3>Global Identity</h3>
+    <p>Present your work to businesses and audiences worldwide.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="content" id="portfolio">
+ <div class="container">
+  <div class="section-heading">
+   <h2>Creator Showcase</h2>
+   <p>Creative categories to inspire your portfolio.</p>
+  </div>
+  <div class="portfolio">
+   <div class="portfolio-card"><div><h3>Product Reviews</h3><p>Authentic product experiences</p></div></div>
+   <div class="portfolio-card"><div><h3>Beauty & Lifestyle</h3><p>Creative lifestyle content</p></div></div>
+   <div class="portfolio-card"><div><h3>Brand Advertisements</h3><p>Professional UGC videos</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="content" id="about">
+ <div class="container">
+  <div class="cta">
+   <h2>Ready to Build Your <span class="gradient">Creator Identity?</span></h2>
+   <p>Join WEBNOVA UGC and start building your digital portfolio for free.</p>
+   <button class="btn btn-primary" onclick="openModal('signup')">Join WEBNOVA Free →</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <strong>WEBNOVA UGC</strong><br><br>
+  Empowering creators through digital innovation.<br><br>
+  © 2026 WEBNOVA. All Rights Reserved.
+ </div>
+</footer>
+
+<div class="modal" id="authModal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2 id="modalTitle">Join WEBNOVA</h2>
+  <p id="modalDescription">Create your free creator account.</p>
+  <form id="authForm">
+   <input type="text" id="creatorName" placeholder="Your full name" required>
+   <input type="email" id="creatorEmail" placeholder="Email address" required>
+   <input type="password" id="creatorPassword" placeholder="Password (minimum 8 characters)" minlength="8" required>
+   <button type="submit" class="btn btn-primary submit">Continue →</button>
+  </form>
+  <div id="message"></div>
+ </div>
+</div>
+
+<script>
+let currentMode = "signup";
+
+function openModal(mode) {
+ currentMode = mode;
+ document.getElementById("authModal").classList.add("active");
+ document.getElementById("modalTitle").textContent =
+ mode === "signup" ? "Join WEBNOVA" : "Creator Login";
+ document.getElementById("modalDescription").textContent =
+ mode === "signup" ? "Create your free creator account." : "Login feature will be connected to the secure backend.";
+ document.getElementById("creatorName").style.display =
+ mode === "signup" ? "block" : "none";
+ document.getElementById("message").textContent = "";
+}
+
+function closeModal() {
+ document.getElementById("authModal").classList.remove("active");
+}
+
+function outsideClose(event) {
+ if(event.target.id === "authModal") closeModal();
+}
+
+document.getElementById("authForm").addEventListener("submit", function(e) {
+ e.preventDefault();
+
+ const name = document.getElementById("creatorName").value.trim();
+ const email = document.getElementById("creatorEmail").value.trim();
+ const password = document.getElementById("creatorPassword").value;
+
+ if(currentMode === "signup") {
+   document.getElementById("message").textContent =
+   "Design preview only. Secure account registration will be enabled after backend setup.";
+ } else {
+   document.getElementById("message").textContent =
+   "Login will be enabled after backend setup.";
+ }
+});
+</script>
+
+</body>
+</html>
