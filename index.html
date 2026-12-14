@@ -161,149 +161,104 @@ hr{border:0;border-top:1px solid var(--line);margin:25px 0}
 @media(max-width:420px){.media-grid{grid-template-columns:1fr}}
  
 
-/* WEBNOVA UGC — BLACK & GOLD LUXURY 3D */
-:root {
-  --bg: #080808;
-  --panel: #17130c;
-  --blue: #d4af37;
-  --cyan: #ffe6a0;
-  --text: #fffaf0;
-  --muted: #c5b99d;
-  --line: rgba(212,175,55,.28);
+/* ===== WEBNOVA UGC — EXTRA 3D EFFECTS (CSS ONLY) ===== */
+
+/* perspective for 3D depth */
+.stats,.features,.portfolio,.media-grid{perspective:1200px}
+.hero .container{position:relative;z-index:2}
+
+/* floating 3D gold spheres (replaces blurred blobs) */
+.hero:before,.hero:after{
+  filter:none;opacity:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff6c8 0%,#e8c65a 28%,#a87919 62%,#2a1d05 100%);
+  box-shadow:inset -18px -22px 40px #000a,inset 10px 10px 30px #fff5,0 30px 60px #000c,0 0 50px #d4af3740;
+  animation:floatA 6s ease-in-out infinite;
+}
+.hero:before{width:150px;height:150px;left:6%;top:90px}
+.hero:after{width:100px;height:100px;right:8%;bottom:40px;animation:floatB 7s ease-in-out infinite}
+
+@keyframes floatA{
+  0%,100%{transform:translateY(0) rotateZ(0)}
+  50%{transform:translateY(-28px) rotateZ(10deg)}
+}
+@keyframes floatB{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(24px) scale(1.06)}
 }
 
-body {
-  background:
-    radial-gradient(ellipse at 50% 0%, #493613 0%, transparent 38%),
-    radial-gradient(ellipse at 90% 70%, #2b210d 0%, transparent 35%),
-    linear-gradient(145deg,#050505,#12100b 55%,#030303);
-  color: var(--text);
+/* 3D extruded heading */
+.hero h1{
+  text-shadow:0 1px 0 #6b5014,0 2px 0 #5a4210,0 3px 0 #4a350c,
+              0 4px 0 #3a2a09,0 5px 0 #2a1e06,0 14px 24px #000c;
+}
+.hero h1 .gradient{
+  text-shadow:none;
+  filter:drop-shadow(0 3px 0 #5a4210) drop-shadow(0 12px 16px #000a);
 }
 
-nav {
-  background: rgba(5,5,5,.92);
-  border-bottom: 1px solid #b89435;
-  box-shadow: 0 8px 35px #000b;
+/* 3D tilt on cards */
+.stat,.feature,.portfolio-card,.media-card{
+  transform:rotateX(2deg);
+  box-shadow:0 1px 0 #6b5014,0 2px 0 #3a2a09,0 3px 0 #2a1e06,
+             0 24px 40px #000b,inset 0 1px 1px #fff3;
+}
+.stat:hover,.feature:hover,.portfolio-card:hover{
+  transform:translateY(-12px) rotateX(8deg) rotateY(-6deg) scale(1.02);
+  box-shadow:-10px 30px 50px #000c,0 0 30px #d4af3745,inset 0 1px 1px #fff4;
 }
 
-.logo span {
-  color: #e8c65a;
-  text-shadow: 0 0 12px #d4af37, 0 0 28px #a87919;
+/* 3D gold coin icon */
+.emoji{
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ffe9a0,#c79a2a 55%,#5a3f0b);
+  box-shadow:inset -6px -8px 14px #0007,inset 4px 4px 10px #fff6,0 10px 0 #1a1204,0 18px 26px #000a;
+  animation:coinSpin 7s ease-in-out infinite;
+}
+@keyframes coinSpin{
+  0%,100%{transform:translateZ(20px) rotateY(0)}
+  50%{transform:translateZ(20px) rotateY(18deg)}
 }
 
-.gradient {
-  background: linear-gradient(100deg,#fff8dc,#d4af37,#fff0b0,#a87919);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShine 5s linear infinite;
+/* gold orb inside showcase cards */
+.portfolio-card{position:relative;overflow:hidden}
+.portfolio-card:before{
+  content:"";position:absolute;right:22px;top:20px;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#fff3b8,#d4af37 50%,#4a350c);
+  box-shadow:inset -8px -10px 18px #0008,0 14px 24px #000a;
+  animation:floatA 5s ease-in-out infinite;
+}
+.portfolio-card>div{position:relative;z-index:1}
+
+/* pressable 3D buttons */
+.btn{box-shadow:0 6px 0 #080705,0 12px 22px #0009,inset 0 1px 1px #fff3}
+.btn:hover{transform:translateY(-4px) rotateX(8deg)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #080705,0 4px 10px #0009}
+.btn-primary:active{box-shadow:0 1px 0 #755312,0 4px 12px #d4af3740}
+
+/* 3D modal + panels */
+.modal-box{animation:modalPop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes modalPop{
+  from{opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(30px) scale(.92)}
+  to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(1)}
+}
+.panel{box-shadow:0 2px 0 #6b5014,0 4px 0 #2a1e06,0 28px 50px #000b,inset 0 1px 1px #fff3}
+
+/* 3D avatar */
+.avatar{
+  background:radial-gradient(circle at 30% 25%,#fff0a8,#d4af37 55%,#6b4d10);
+  box-shadow:inset -8px -10px 18px #0006,0 0 25px #d4af3770,0 14px 0 #1a1204,0 22px 30px #000a;
 }
 
-.eyebrow {
-  background: linear-gradient(135deg,#2a210e,#100d08);
-  border-color: #b89435;
-  color: #f2d77b;
-  box-shadow: 0 0 25px #d4af3730;
+/* mobile: smaller orbs */
+@media(max-width:760px){
+  .hero:before{width:80px;height:80px;left:2%;top:40px}
+  .hero:after{width:60px;height:60px;right:3%}
+  .stat,.feature,.portfolio-card,.media-card{transform:none}
 }
 
-.btn {
-  background: linear-gradient(145deg,#292216,#100e09);
-  border: 1px solid #9f7d2b;
-  color: #fff4d0;
-  box-shadow: 0 7px 0 #080705,0 14px 28px #0008;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg,#fff0a8,#d4af37 55%,#956c17);
-  color: #171006;
-  border: 1px solid #ffe8a0;
-  box-shadow: 0 7px 0 #755312,0 16px 35px #d4af3740;
-}
-
-.btn:hover {
-  transform: translateY(-5px) rotateX(5deg);
-  filter: brightness(1.15);
-}
-
-.stat,.feature,.portfolio-card,.panel,.cta,.modal-box {
-  background: linear-gradient(145deg,rgba(40,32,17,.97),rgba(10,10,9,.99));
-  border: 1px solid rgba(212,175,55,.3);
-  box-shadow: 0 22px 45px #0009,inset 0 1px 1px #fff2;
-  transform-style: preserve-3d;
-}
-
-.stat,.feature,.portfolio-card,.media-card {
-  transition: transform .35s,box-shadow .35s,border-color .35s;
-}
-
-.stat:hover,.feature:hover,.portfolio-card:hover {
-  transform: translateY(-9px) rotateX(5deg) rotateY(-3deg);
-  border-color: #f0cf66;
-  box-shadow: 0 28px 50px #000b,0 0 25px #d4af3730;
-}
-
-.emoji {
-  display: inline-grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  background: linear-gradient(145deg,#70551c,#211809);
-  box-shadow: 0 8px 0 #090705,0 15px 25px #0008;
-  transform: translateZ(20px);
-}
-
-input,textarea,select {
-  background: linear-gradient(145deg,#1c180f,#090909);
-  border: 1px solid #796027;
-  color: #fff6df;
-  box-shadow: inset 0 3px 10px #0008;
-}
-
-input:focus,textarea:focus,select:focus {
-  border-color: #e5c45c;
-  box-shadow: 0 0 0 3px #d4af3725,0 0 20px #d4af3730;
-}
-
-.media-card {
-  background: linear-gradient(145deg,#292112,#090909);
-  border: 1px solid #8b6c29;
-  border-radius: 16px;
-  box-shadow: 0 15px 30px #0008,inset 0 1px 1px #fff2;
-  overflow: hidden;
-}
-
-.media-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 25px 40px #0009,0 0 20px #d4af3730;
-}
-
-.avatar {
-  background: linear-gradient(135deg,#f5d879,#9b711c);
-  color: #171006;
-  border: 3px solid #f1d477;
-  box-shadow: 0 0 25px #d4af3770,0 12px 25px #0008;
-}
-
-footer {
-  border-top: 1px solid #8e6d25;
-  color: #c5b99d;
-}
-
-footer strong {
-  color: #e8c65a;
-}
-
-@keyframes goldShine {
-  to { background-position: 200% center; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+/* reduce motion */
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.hero:after,.emoji,.portfolio-card:before,.modal-box{animation:none!important}
 }
 
 </style>
