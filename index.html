@@ -766,5 +766,94 @@ async function initialize(){
 }
 initialize();
 </script>
+ 
+<style>
+/* WEBNOVA UGC PREMIUM GALLERY */
+.wn-ugc-gallery {
+  padding: 70px 6%;
+  background: #080808;
+  color: #f8edcf;
+  text-align: center;
+}
+.wn-ugc-gallery h2 {
+  font-size: clamp(30px,5vw,48px);
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+.wn-ugc-gallery p {
+  color: #c8b98f;
+  margin-bottom: 35px;
+}
+.wn-ugc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+.wn-ugc-card {
+  background: #17130c;
+  border: 1px solid #9f7d2b;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .35s;
+}
+.wn-ugc-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #d4af3730;
+}
+.wn-ugc-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+}
+.wn-ugc-card h3 {
+  color: #e8c65a;
+  padding: 15px;
+  margin: 0;
+}
+</style>
+
+<section class="wn-ugc-gallery" id="ugc-gallery">
+  <h2>Creator Portfolio</h2>
+  <p>Discover beautiful UGC content and creative product stories.</p>
+
+  <div class="wn-ugc-grid">
+    <div class="wn-ugc-card">
+      <img src="ugc-cover.webp" alt="UGC Portfolio">
+      <h3>UGC Portfolio</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-serum.webp" alt="Skincare Creator">
+      <h3>Skincare</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-product.webp" alt="Beauty Product">
+      <h3>Beauty Products</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-routine.webp" alt="Skincare Routine">
+      <h3>Product Photography</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-beauty.webp" alt="Beauty UGC">
+      <h3>Beauty UGC</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-makeup.webp" alt="Makeup Creator">
+      <h3>Makeup</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-bodycare.webp" alt="Body Care">
+      <h3>Body Care</h3>
+    </div>
+    <div class="wn-ugc-card">
+      <img src="ugc-lifestyle.webp" alt="Lifestyle UGC">
+      <h3>Lifestyle</h3>
+    </div>
+  </div>
+</section>
+
 </body>
 </html>
